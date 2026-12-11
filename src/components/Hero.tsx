@@ -27,6 +27,7 @@ const jakarta = Plus_Jakarta_Sans({
 import Image from "next/image";
 // Texts in the selected language
 import { useLanguage } from "@/i18n/useLanguage";
+import { withBasePath } from "@/lib/basePath";
 
 export default function Hero() {
   // "t" holds every text of the site in the current language (t.hero.badge, t.hero.cta...)
@@ -44,7 +45,7 @@ export default function Hero() {
           "priority" loads it first because it is visible right away,
           "brightness-50" darkens it so the white text is readable. */}
       <Image
-        src="/images/fazenda-de-fruta.jpg"
+        src={withBasePath("/images/fazenda-de-fruta.jpg")}
         alt={t.hero.imageAlt}
         fill
         priority

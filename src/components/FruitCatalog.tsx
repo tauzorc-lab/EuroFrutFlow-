@@ -5,6 +5,7 @@ import { useRef, useState } from "react";
 // Animation library
 import { motion, AnimatePresence } from "motion/react";
 import { useLanguage } from "@/i18n/useLanguage";
+import { withBasePath } from "@/lib/basePath";
 // Next.js optimized image component
 import Image from "next/image";
 import { ChevronLeft, ChevronRight, Info, Search, X } from "lucide-react";
@@ -288,7 +289,7 @@ export default function FruitCatalog() {
               {/* Photo: the box sets the size and corners, the image fills it */}
               <div className="relative h-[100px] sm:h-[200px] lg:h-[239px] rounded-[10px] overflow-hidden">
                 <Image
-                  src={`/images/fruits/${produto.imagem}`}
+                  src={withBasePath(`/images/fruits/${produto.imagem}`)}
                   alt={produto.imageAlt}
                   fill
                   // Hover on the card: the photo zooms in slowly

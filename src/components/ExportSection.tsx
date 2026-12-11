@@ -5,6 +5,7 @@
 import { motion } from "motion/react";
 // Texts in the selected language
 import { useLanguage } from "@/i18n/useLanguage";
+import { withBasePath } from "@/lib/basePath";
 
 // Fixed parts of the lists; all texts come from translations.ts
 // Icons of the 3 steps (Origem, Rota logística, Mercados), in the same order as the texts
@@ -59,7 +60,7 @@ export default function ExportSection() {
               {/* Brand pill: EuroFrut symbol + "EUROFRUT / GRUPO" */}
               <div className="mb-9 inline-flex w-fit items-center gap-3 rounded-full border border-white/15 bg-white/10 px-5 py-3">
                 <img
-                  src="/favicon.ico"
+                  src={withBasePath("/favicon.ico")}
                   alt="" // decorative: "EUROFRUT GRUPO" is written right next to it
                   className="h-9 w-9 object-contain md:h-11 md:w-11"
                 />

@@ -12,6 +12,7 @@ import { Menu, X } from "lucide-react";
 import { motion } from "motion/react";
 // Current language, function to change it and texts
 import { useLanguage } from "@/i18n/useLanguage";
+import { withBasePath } from "@/lib/basePath";
 // List of languages: ["pt", "en", "es"]
 import { languages } from "@/i18n/translations";
 
@@ -48,8 +49,8 @@ export default function Header() {
       {/* flex-1 on the logo and on the language box keeps the nav exactly in the middle */}
       <div className="flex-1 flex items-center">
         {/* Logo links to the home page; aria-label is the name read by screen readers */}
-        <a href="/" aria-label={t.header.homeAria} className="block">
-          <img src="/images/logo-eurofrutflow.svg" alt={t.header.logoAlt} className="block h-[44px] lg:h-[62px] w-auto" />
+        <a href={withBasePath("/")} aria-label={t.header.homeAria} className="block">
+          <img src={withBasePath("/images/logo-eurofrutflow.svg")} alt={t.header.logoAlt} className="block h-[44px] lg:h-[62px] w-auto" />
         </a>
       </div>
 

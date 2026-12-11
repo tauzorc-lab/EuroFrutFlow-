@@ -5,6 +5,7 @@
 import { motion } from "motion/react";
 // Texts in the selected language
 import { useLanguage } from "@/i18n/useLanguage";
+import { withBasePath } from "@/lib/basePath";
 // Google Font loaded through Next.js (downloaded at build time)
 import { Plus_Jakarta_Sans } from "next/font/google";
 
@@ -49,7 +50,7 @@ export default function FlowSteps() {
           {/* Icon inside a light green rounded square.
               alt="": decorative, the step name is written right below */}
           <div className="flex items-center justify-center w-[52px] h-[52px] rounded-[17px] bg-[#ECFDF5]">
-            <img src={`/images/icons/${etapa.icone}`} alt="" className="w-6 h-6" />
+            <img src={withBasePath(`/images/icons/${etapa.icone}`)} alt="" className="w-6 h-6" />
           </div>
           {/* "ETAPA 01" in orange */}
           <span className="mt-[17px] font-bold text-[13px] leading-[18px] lg:text-[14px] lg:leading-[20px] tracking-[0.6px] text-[#E37A24]">

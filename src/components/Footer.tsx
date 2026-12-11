@@ -6,6 +6,7 @@
 import { motion } from "motion/react";
 // Texts in the selected language
 import { useLanguage } from "@/i18n/useLanguage";
+import { withBasePath } from "@/lib/basePath";
 
 // Link targets, in the same order as the labels in translations.ts
 // (Catálogo Safra -> catalog, Fluxo de Compra -> step cards, Mesa Comercial -> opens the email app)
@@ -31,7 +32,7 @@ export default function Footer() {
           {/* Brand: symbol + "EUROFRUT / GRUPO" (links to the top of the page) */}
                     <a href="#" className="inline-flex items-center gap-2.5">
             <img
-                src="/favicon.ico"
+                src={withBasePath("/favicon.ico")}
                 alt="" // decorative: "EUROFRUT GRUPO" is written right next to it
                 className="h-12 w-12 object-contain"
             />
