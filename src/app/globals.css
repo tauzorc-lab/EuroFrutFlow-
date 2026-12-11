@@ -1,0 +1,42 @@
+/* Global styles: loaded once by src/app/layout.tsx and applied to the whole site */
+
+/* Loads Tailwind CSS (all the utility classes like "flex", "text-[24px]", "lg:...") */
+@import "tailwindcss";
+
+/* Base colors stored as CSS variables, so they can be reused below */
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+/* Exposes the variables to Tailwind as colors: "bg-background", "text-foreground" */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+}
+
+/* Default page background, text color and font (sections can set their own fonts) */
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Confirmation window (CommercialContact): fades and rises in when it opens */
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* No opening animation for people who asked their system for less motion */
+@media (prefers-reduced-motion: reduce) {
+  dialog[open] {
+    animation: none;
+  }
+}
